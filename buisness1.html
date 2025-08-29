@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium T-Shirt Store</title>
+<style>
+  :root {
+    --brand-glow: rgba(0, 255, 0, 0.6);
+  }
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+  header {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    color: white;
+  }
+  header img {
+    height: 80px;
+    border-radius: 10px;
+  }
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+  }
+  .product {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 250px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  .product:hover .main-img {
+    transform: scale(1.05);
+    filter: brightness(1.05) drop-shadow(0 0 10px var(--brand-glow));
+  }
+  .main-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+  .thumbs {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .thumbs img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border 0.3s ease;
+  }
+  .thumbs img:hover {
+    border: 2px solid var(--brand-glow);
+  }
+  .product h3 {
+    margin: 10px 0;
+  }
+  .product button {
+    background: #000;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .product button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--brand-glow);
+  }
+  form {
+    text-align: left;
+    margin-top: 10px;
+  }
+  form input, form textarea, form select {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  section {
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 900px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 20px var(--brand-glow);
+  }
+  section h2 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <img id="brandLogo" src="https://static.vecteezy.com/system/resources/previews/001/183/303/non_2x/premium-golden-logo-design-vector.jpg" alt="Brand Logo">
+  <h1>Premium T-Shirt Store</h1>
+</header>
+
+<div class="container">
+  <!-- Product 1 -->
+  <div class="product" data-product="Black T-Shirt">
+    <img class="main-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSizjTEwGEJ2t_5XWX5rXFGbIZ45Pwnv2Fbdw&s" alt="Black T-Shirt">
+    <div class="thumbs">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSizjTEwGEJ2t_5XWX5rXFGbIZ45Pwnv2Fbdw&s" alt="Front">
+      <img src="data:image/jpeg;base64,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" alt="Side">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3aChI7qgE3jjagYqDPxODuJzyo0jCYxbOKg&s" alt="Back">
+    </div>
+    <h3>Black T-Shirt</h3>
+    <h4>Price:150</h4>
+    <form onsubmit="submitOrder(event, this)">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="text" name="address" placeholder="Delivery Address" required>
+      <select name="size" required>
+        <option value="">Select Size</option>
+        <option>S</option><option>M</option><option>L</option><option>XL</option>
+      </select>
+      <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+      <textarea name="notes" placeholder="Notes (optional)"></textarea>
+      <button type="submit">Order</button>
+    </form>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product" data-product="White T-Shirt">
+    <img class="main-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtdYtgbjiRtuCsEBZ-KpUjsLChFqoAi6-v0g&s" alt="White T-Shirt">
+    <div class="thumbs">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlQwOSeszjxiA6RVN5fpKbYA39PDfKh2RTLQ&s" alt="Front and back">
+      <img src="data:image/jpeg;base64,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" alt="Side view">
+    </div>
+    <h3>White T-Shirt</h3>
+     <h4>Price:120</h4>
+    <form onsubmit="submitOrder(event, this)">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="text" name="address" placeholder="Delivery Address" required>
+      <select name="size" required>
+        <option value="">Select Size</option>
+        <option>S</option><option>M</option><option>L</option><option>XL</option>
+      </select>
+      <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+      <textarea name="notes" placeholder="Notes (optional)"></textarea>
+      <button type="submit">Order</button>
+    </form>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product" data-product="Blue T-Shirt">
+    <img class="main-img" src="https://airtex.in/cdn/shop/files/Men-stylish-T-Shirt-Navy-blue-White-Turquoise-Blue-with-Red-stripe-Airtex-64887927-_1.jpg?v=1750049598" alt="Blue T-Shirt">
+    <div class="thumbs">
+      <img src="https://airtex.in/cdn/shop/files/Men-stylish-T-Shirt-Navy-blue-White-Turquoise-Blue-with-Red-stripe-Airtex-64887927-_1.jpg?v=1750049598" alt="Front view">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4uyiW1Ie0Ht8qGzG6mYbarLuh28l-6WEUdw&s" alt="Side view">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNIlilkB8OfrTUbDg7oYsksOfydYZr86om8w&s" alt="Back view">
+    </div>
+    <h3>Blue T-Shirt</h3>
+     <h4>Price:160</h4>
+    <form onsubmit="submitOrder(event, this)">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="text" name="address" placeholder="Delivery Address" required>
+      <select name="size" required>
+        <option value="">Select Size</option>
+        <option>S</option><option>M</option><option>L</option><option>XL</option>
+      </select>
+      <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+      <textarea name="notes" placeholder="Notes (optional)"></textarea>
+      <button type="submit">Order</button>
+    </form>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product" data-product="Red T-Shirt">
+    <img class="main-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDvssonSxWzmTsO2yX7w1y7wNj5EQ6FYhiyQ&s" alt="Red T-Shirt">
+    <div class="thumbs">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDvssonSxWzmTsO2yX7w1y7wNj5EQ6FYhiyQ&s" alt="Front view">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1pStMGIdxSc6BhMbmMQuvqylZkPEVwkxByQ&s" alt="Side view">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7-hNG44TcjSks4AlGYh4cLQYO4zuVvuWKaw&s" alt="Back view">
+    </div>
+    <h3>Red T-Shirt</h3>
+     <h4>Price:200</h4>
+    <form onsubmit="submitOrder(event, this)">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="text" name="address" placeholder="Delivery Address" required>
+      <select name="size" required>
+        <option value="">Select Size</option>
+        <option>S</option><option>M</option><option>L</option><option>xl</option>
+      </select>
+      <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+      <textarea name="notes" placeholder="Notes (optional)"></textarea>
+      <button type="submit">Order</button>
+    </form>
+  </div>
+</div>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>We are a premium t-shirt brand delivering high-quality fabrics, trendy designs, and comfort for all occasions. Every piece is crafted with care to match your style.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Phone: +91 7494975633</p>
+  <p>Email: contact@tshirtbrand.com</p>
+  <p>Address: #81 model town,yamunanagar, India</p>
+</section>
+
+<script src="https://unpkg.com/color-thief/dist/color-thief.umd.js"></script>
+<script>
+function submitOrder(e, form) {
+  e.preventDefault();
+  const product = form.closest('.product').dataset.product;
+  const data = {
+    product,
+    name: form.name.value,
+    phone: form.phone.value,
+    address: form.address.value,
+    quantity: form.quantity.value,
+    size: form.size.value,
+    notes: form.notes.value
+  };
+  const msg = `Hi, I am interested in buying a product.\nHere's my Order Details:\nProduct: ${data.product}\nName: ${data.name}\nPhone: ${data.phone}\nAddress: ${data.address}\nQuantity: ${data.quantity}\nSize: ${data.size}\nNotes: ${data.notes}`;
+  const phoneNumber = "917494975633";
+  window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+  form.reset();
+}
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.thumbs img')) {
+    const thumb = e.target;
+    const main = thumb.closest('.product').querySelector('.main-img');
+    main.src = thumb.src;
+    main.alt = thumb.alt;
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const logo = document.getElementById('brandLogo');
+  const colorThief = new ColorThief();
+  if (logo.complete) applyBrandGlow();
+  else logo.addEventListener('load', applyBrandGlow);
+  function applyBrandGlow() {
+    try {
+      const color = colorThief.getColor(logo);
+      const rgb = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
+      document.documentElement.style.setProperty('--brand-glow', rgb);
+    } catch (err) {
+      console.error("Color extraction failed:", err);
+    }
+  }
+});
+</script>
+</body>
+</html>
+
